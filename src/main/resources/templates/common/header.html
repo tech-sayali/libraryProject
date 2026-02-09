@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header xmlns:th="http://www.thymeleaf.org">
+    <nav class="navbar">
+        <a th:href="@{/}" class="logo">📚 BookStore</a>
+
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/categories}">Categories</a></li>
+        </ul>
+
+        <div>
+            <a th:href="@{/login}" class="btn">Login</a>
+            <a th:href="@{/register}" class="btn">Register</a>
+        </div>
+    </nav>
+</header>
+
+
+</body>
+</html>

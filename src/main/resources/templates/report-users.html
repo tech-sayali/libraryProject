@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Users Report</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="admin-body">
+
+<div class="dashboard">
+    <h1 style="color:white;">👤 All Users in System</h1>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}">ID</td>
+            <td th:text="${user.name}">Name</td>
+            <td th:text="${user.email}">Email</td>
+            <!-- Check if role exists, otherwise show "N/A" -->
+            <td th:text="${user.role != null ? user.role : 'N/A'}">Role</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a th:href="@{/admin/reports}" class="btn-primary">⬅ Back to Reports Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

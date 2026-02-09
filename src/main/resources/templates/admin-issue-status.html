@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Issue / Return</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="admin-books">
+
+<h2>🔄 Issue / Return Books</h2>
+
+<div th:each="book : ${books}" class="issue-box">
+
+    <h3 th:text="${book.title}"></h3>
+    <p>Current Status:
+        <b th:text="${book.status}"></b>
+    </p>
+
+    <form method="post" action="/admin/update-status">
+        <input type="hidden" name="id" th:value="${book.id}">
+        <select name="status">
+            <option value="AVAILABLE">AVAILABLE</option>
+            <option value="ISSUED">ISSUED</option>
+        </select>
+        <button type="submit">Update</button>
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Categories</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">📚 BookStore</div>
+    <ul>
+        <li><a th:href="@{/}">Home</a></li>
+        <li><a th:href="@{/categories}">Categories</a></li>
+        <li th:if="${session.userEmail == null}">
+            <a th:href="@{/login}">Login</a>
+        </li>
+        <li th:if="${session.userEmail == null}">
+            <a th:href="@{/register}">Register</a>
+        </li>
+        <li th:if="${session.userEmail != null}">
+            <a th:href="@{/dashboard}">Dashboard</a>
+        </li>
+    </ul>
+</nav>
+
+<section class="category-section">
+    <h1>Book Categories</h1>
+
+    <div class="category-grid">
+
+        <div class="category-card" th:each="cat : ${categories}">
+            <img th:src="@{/images/{img}(img=${cat.image})}" alt="category">
+
+            <h3 th:text="${cat.name}"></h3>
+            <p th:text="${cat.description}"></p>
+
+
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

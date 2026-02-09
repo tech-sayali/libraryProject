@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="admin-body">
+
+<div class="admin-overlay">
+
+    <h1 class="admin-title">
+        📊 <span>Admin Dashboard</span>
+    </h1>
+
+    <p class="admin-subtitle">
+        Manage books, issue & return status from one place
+    </p>
+
+    <div class="admin-cards">
+
+        <!-- VIEW BOOKS -->
+        <a th:href="@{/admin/view-books}" class="admin-card">
+        <div class="admin-icon">📚</div>
+            <h3>View Books</h3>
+            <p>All available books in system</p>
+        </a>
+
+        <a th:href="@{/admin/issue-return}" class="admin-card">
+        <div class="admin-icon">🔄</div>
+            <h3>Issue / Return</h3>
+            <p>Manage book status</p>
+        </a>
+
+        <!-- REPORTS -->
+        <a th:href="@{/admin/reports}" class="admin-card">
+            <div class="admin-icon">📊</div>
+            <h3>Reports</h3>
+            <p>View system reports & summaries</p>
+        </a>
+
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

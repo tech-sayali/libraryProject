@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Reports</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="admin-body">
+
+<div class="admin-overlay">
+    <h1 class="admin-title">📊 <span>Reports Dashboard</span></h1>
+    <p class="admin-subtitle">Quick overview of books, users, purchases, feedback, and issue status</p>
+
+    <div class="admin-cards">
+
+        <!-- Books Report -->
+        <a th:href="@{/admin/reports/books}" class="admin-card">
+            <div class="admin-icon" style="background: linear-gradient(45deg,#ffca28,#ffc107); border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center; margin:0 auto; font-size:28px;">📚</div>
+            <h3>Books</h3>
+            <p>Total: <span th:text="${totalBooks}"></span></p>
+        </a>
+
+        <!-- Users Report -->
+        <a th:href="@{/admin/reports/users}" class="admin-card">
+            <div class="admin-icon" style="background: linear-gradient(45deg,#34d399,#059669); border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center; margin:0 auto; font-size:28px;">👤</div>
+            <h3>Users</h3>
+            <p>Total: <span th:text="${totalUsers}"></span></p>
+        </a>
+
+        <!-- Purchases Report -->
+        <a th:href="@{/admin/reports/purchases}" class="admin-card">
+        <div class="admin-icon" style="background: linear-gradient(45deg,#3b82f6,#2563eb); border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center; margin:0 auto; font-size:28px;">💳</div>
+            <h3>Purchases</h3>
+            <p>Total: <span th:text="${totalPurchases}"></span></p>
+        </a>
+
+        <!-- Feedback Report -->
+        <a th:href="@{/admin/reports/feedback}" class="admin-card">
+            <div class="admin-icon" style="background: linear-gradient(45deg,#f43f5e,#e11d48); border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center; margin:0 auto; font-size:28px;">📝</div>
+            <h3>Feedback</h3>
+            <p>Total: <span th:text="${totalFeedback}"></span></p>
+        </a>
+
+        <!-- Issue / Return Report -->
+        <a th:href="@{/admin/reports/issue-return}" class="admin-card">
+            <div class="admin-icon" style="background: linear-gradient(45deg,#facc15,#f59e0b); border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center; margin:0 auto; font-size:28px;">🔄</div>
+            <h3>Issue / Return</h3>
+            <p>Book status report</p>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Book Store</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">📚 BookStore</div>
+    <ul>
+        <li><a th:href="@{/}">Home</a></li>
+        <li><a th:href="@{/categories}">Categories</a></li>
+
+        <li th:if="${session.userEmail == null}">
+            <a th:href="@{/login}">Login</a>
+        </li>
+        <li th:if="${session.userEmail == null}">
+            <a th:href="@{/register}">Register</a>
+        </li>
+
+        <li th:if="${session.userEmail != null}">
+            <a th:href="@{/dashboard}">Dashboard</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-content center-content">
+        <h1>Discover Your Next <span>Favorite Book</span></h1>
+        <p>
+            Buy best-selling books, novels, and academic titles online.
+            Trusted authors. Best prices. Fast delivery.
+        </p>
+
+        <!-- CENTER BUTTON -->
+        <div class="hero-btn">
+            <a class="btn-primary" th:href="@{/books}">View All Books</a>
+        </div>
+    </div>
+</header>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Feedback Report</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="admin-body">
+
+<div class="dashboard">
+    <h1 style="color:white; margin-bottom:10px;">📝 User Feedback Report</h1>
+    <p style="color:#d1d5db; margin-bottom:25px;">
+        List of all feedback submitted by users
+    </p>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Feedback Message</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="feedback, stat : ${feedbackList}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${feedback.name}"></td>
+            <td th:text="${feedback.email}"></td>
+            <td style="text-align:left;" th:text="${feedback.message}"></td>
+        </tr>
+
+        <tr th:if="${feedbackList.size() == 0}">
+            <td colspan="4" style="text-align:center; padding:20px;">
+                No feedback available
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div style="text-align:center; margin-top:25px;">
+        <a th:href="@{/admin/reports}" class="btn-primary">
+            ⬅ Back to Reports Dashboard
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

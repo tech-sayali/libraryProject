@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>About Us</title>
+    <link rel="stylesheet" th:href="@{/css/about.css}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">📚 BookStore</div>
+    <ul>
+        <li><a th:href="@{/}">Home</a></li>
+        <li><a th:href="@{/categories}">Categories</a></li>
+        <li><a th:href="@{/about}" class="active">About</a></li>
+        <li><a th:href="@{/login}">Login</a></li>
+    </ul>
+</nav>
+
+<section class="about-hero">
+    <h1>About Our BookStore</h1>
+    <p>Your trusted destination for knowledge, stories, and inspiration</p>
+</section>
+
+<section class="about-content">
+    <div class="about-box">
+        <h2>📖 Who We Are</h2>
+        <p>
+            We are an online bookstore committed to delivering the best books
+            across fiction, academics, science, and history. Our goal is to
+            make learning and reading accessible to everyone.
+        </p>
+    </div>
+
+    <div class="about-box">
+        <h2>🚀 Our Mission</h2>
+        <p>
+            To provide high-quality books at affordable prices and
+            encourage a reading culture among students, professionals,
+            and book lovers.
+        </p>
+    </div>
+
+    <div class="about-box">
+        <h2>💡 Why Choose Us?</h2>
+        <ul>
+            <li>Wide collection of books</li>
+            <li>Secure login & user dashboard</li>
+            <li>Fast & reliable service</li>
+            <li>User-friendly interface</li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Online BookStore | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Issue / Return Report</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="admin-body">
+
+<div class="dashboard">
+
+    <h1 style="color:white;">🔄 Issue / Return Report</h1>
+
+    <!-- SUMMARY -->
+    <div class="report-summary">
+        <div class="summary-card">📚 Total: <span th:text="${total}"></span></div>
+        <div class="summary-card">✅ Available: <span th:text="${available}"></span></div>
+        <div class="summary-card">❌ Issued: <span th:text="${issued}"></span></div>
+    </div>
+
+    <!-- TABLE -->
+    <table class="admin-table">
+        <tr>
+            <th>Book Title</th>
+            <th>Status</th>
+        </tr>
+
+        <tr th:each="book : ${books}">
+            <td th:text="${book.title}"></td>
+            <td>
+                <span th:text="${book.status}"
+                      th:classappend="${book.status == 'AVAILABLE'} ? 'status available' : 'status issued'">
+                </span>
+            </td>
+        </tr>
+    </table>
+
+    <!-- BACK BUTTON -->
+    <div style="text-align:center; margin-top:25px;">
+        <a th:href="@{/admin/reports}" class="btn-primary">⬅ Back to Reports Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>
